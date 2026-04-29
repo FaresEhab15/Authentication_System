@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Panel - SecureAuth</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .user-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+        }
+        .logout-btn {
+            background: #e74c3c;
+            padding: 10px 20px;
+        }
+        .token-box {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 11px;
+            word-break: break-all;
+            margin-bottom: 20px;
+        }
+        .profile-card {
+            background: #e8f4fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .nav-buttons button {
+            width: auto;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="user-container">
+        <div class="header">
+            <h1>👤 User Panel</h1>
+            <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+        </div>
+
+        <div class="nav-buttons">
+            <button onclick="window.location.href='admin.html'">👑 Admin</button>
+            <button onclick="window.location.href='manager.html'">📊 Manager</button>
+            <button onclick="window.location.href='user.html'">👤 User</button>
+        </div>
+
+        <div class="token-box">
+            <strong>🔑 JWT Token:</strong><br>
+            <span id="jwtTokenDisplay"></span>
+        </div>
+
+        <div id="userContent">
+            <div style="text-align:center;">Loading user profile...</div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        window.onload = function() {
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user'));
+            
+            if (!token || !user) {
+                window.location.href = '/auth-system/public/index.html';
+                return;
+            }
+            
+            document.getElementById('jwtTokenDisplay').innerText = token;
+            loadProfile();
+        };
+        
+        async function loadProfile() {
+            const contentDiv = document.getElementById('userContent');
+            contentDiv.innerHTML = '<div style="text-align:center;">Loading...</div>';
+            
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user'));
+            
+            try {
+                const response = await fetch('/auth-system/api/profile.php', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await response.json();
+                
+                if (data.profile) {
+                    let html = `<div class="profile-card">`;
+                    html += `<h2>Welcome ${user.name}!</h2>`;
+                    html += `<hr>`;
+                    html += `<p><strong>Name:</strong> ${data.profile.name}</p>`;
+                    html += `<p><strong>Email:</strong> ${data.profile.email}</p>`;
+                    html += `<p><strong>Role:</strong> ${data.profile.role}</p>`;
+                    html += `<p><strong>Member since:</strong> ${data.profile.created_at}</p>`;
+                    html += `</div>`;
+                    contentDiv.innerHTML = html;
+                } else {
+                    contentDiv.innerHTML = `<div style="color:red;">Error: ${data.error || 'Unknown error'}</div>`;
+                }
+            } catch (error) {
+                contentDiv.innerHTML = `<div style="color:red;">Error: ${error.message}</div>`;
+            }
+        }
+        
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '/auth-system/public/index.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+    "require": {
+        "firebase/php-jwt": "^6.10",
+        "phpgangsta/googleauthenticator": "dev-master",
+        "endroid/qr-code": "^5.0"
+    }
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SecureAuth System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .back-home {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            color: white;
+            text-decoration: none;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+        }
+        .back-home:hover {
+            background: rgba(255,255,255,0.3);
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-home">← Back to Home</a>
+    
+    <div id="loginSection">
+        <h2>🔑 Login to Your Account</h2>
+        
+        <div id="loginForm">
+            <input type="email" id="loginEmail" placeholder="Email Address">
+            <input type="password" id="loginPassword" placeholder="Password">
+            <button onclick="login()">Login</button>
+        </div>
+        
+        <div id="twofaForm" style="display:none;">
+            <h3>🔢 Two-Factor Authentication</h3>
+            <p>Please enter the 6-digit code from Google Authenticator</p>
+            <input type="text" id="twofaCode" placeholder="Enter 6-digit code" maxlength="6" autocomplete="off">
+            <button onclick="verify2FA()">Verify & Login</button>
+        </div>
+        
+        <p style="text-align:center; margin-top:20px;">
+            Don't have an account? <a href="register.html" style="color:#667eea;">Register here</a>
+        </p>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>
+
+<!--
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SecureAuth System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .back-home {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            color: white;
+            text-decoration: none;
+            background: rgba(40, 27, 183, 0.757);
+            padding: 10px 20px;
+            border-radius: 25px;
+        }
+        .back-home:hover {
+            background: rgba(25, 31, 69, 0.843);
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-home">← Back to Home</a>
+    
+    <div id="loginSection">
+        <h2>🔑 Login to Your Account</h2>
+        
+        <div id="loginForm">
+            <input type="email" id="loginEmail" placeholder="Email Address">
+            <input type="password" id="loginPassword" placeholder="Password">
+            <button onclick="login()">Login</button>
+        </div>
+        
+        <div id="twofaForm" style="display:none;">
+            <h3>🔢 Two-Factor Authentication</h3>
+            <p>Please enter the 6-digit code from Google Authenticator</p>
+            <input type="text" id="twofaCode" placeholder="Enter 6-digit code" maxlength="6" autocomplete="off">
+            <button onclick="verify2FA()">Verify & Login</button>
+        </div>
+        
+        <p style="text-align:center; margin-top:20px;">
+            Don't have an account? <a href="register.html" style="color:#667eea;">Register here</a>
+        </p>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>
+-->

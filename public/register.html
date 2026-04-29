@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - SecureAuth System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .back-home {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            color: white;
+            text-decoration: none;
+            background: rgba(40, 27, 183, 0.757);
+            padding: 10px 20px;
+            border-radius: 25px;
+        }
+        .back-home:hover {
+            background: rgba(25, 31, 69, 0.843);
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-home">← Back to Home</a>
+    
+    <div id="registerSection">
+        <h2>📝 Create New Account</h2>
+        
+        <input type="text" id="regName" placeholder="Full Name" autocomplete="off">
+        <input type="email" id="regEmail" placeholder="Email Address" autocomplete="off">
+        <input type="password" id="regPassword" placeholder="Password">
+        <select id="regRole">
+            <option value="user">👤 User</option>
+            <option value="manager">📊 Manager</option>
+            <option value="admin">👑 Admin</option>
+        </select>
+        <button onclick="register()">Register</button>
+        
+        <div id="qrContainer" style="display:none;">
+            <h3>📱 Scan QR Code with Google Authenticator</h3>
+            <img id="qrCodeImage" style="max-width:200px; border:1px solid #ddd; padding:10px; border-radius:10px;">
+            <div id="qrFallback" style="display:none; background:#f8f9fa; padding:15px; margin-top:15px; border-radius:10px;">
+                <p style="color:#e74c3c;">⚠️ QR image couldn't be loaded. Use this secret:</p>
+                <p><strong>Secret Key: <span id="secretKey"></span></strong></p>
+            </div>
+            <p><strong>Secret Key:</strong> <code id="secretKeyDisplay"></code></p>
+            <p style="color:#27ae60;">✅ Registration successful! Scan the QR code with Google Authenticator</p>
+        </div>
+        
+        <p style="text-align:center; margin-top:20px;">
+            Already have an account? <a href="login.html" style="color:#667eea;">Login here</a>
+        </p>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

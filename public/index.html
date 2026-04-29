@@ -1,0 +1,370 @@
+<?php
+session_start();
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureAuth - Advanced Authentication System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .landing-container {
+            max-width: 1200px;
+            margin: 20px;
+            padding: 40px;
+        }
+
+        .hero-section {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero-section .tagline {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            margin-bottom: 40px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            color: white;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-login {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-login:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn-register {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-register:hover {
+            background: white;
+            color: #667eea;
+            transform: scale(1.05);
+        }
+
+        .security-badge {
+            text-align: center;
+            margin-top: 50px;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="landing-container">
+        <div class="hero-section">
+            <h1>🔐 SecureAuth System</h1>
+            <div class="tagline">
+                Advanced Authentication with Two-Factor Authentication & Role-Based Access Control
+            </div>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="icon">🔒</div>
+                <h3>Secure Password Storage</h3>
+                <p>Passwords are hashed using bcrypt - never stored as plain text</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📱</div>
+                <h3>Two-Factor Authentication</h3>
+                <p>Google Authenticator integration for maximum security</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🎫</div>
+                <h3>JWT Token System</h3>
+                <p>Secure token-based authentication for protected routes</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">👥</div>
+                <h3>Role-Based Access</h3>
+                <p>Admin, Manager, and User roles with different permissions</p>
+            </div>
+        </div>
+
+        <div class="buttons-container">
+            <a href="login.html" class="btn btn-login">🔑 Login</a>
+            <a href="register.html" class="btn btn-register">📝 Create Account</a>
+        </div>
+
+        <div class="security-badge">
+            <p>✅ Secure Authentication | ✅ 2FA Enabled | ✅ RBAC System</p>
+        </div>
+    </div>
+</body>
+</html>
+
+<!--
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureAuth - Advanced Authentication System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .landing-container {
+            max-width: 1200px;
+            margin: 20px;
+            padding: 40px;
+        }
+
+        .hero-section {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero-section .tagline {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            margin-bottom: 40px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            color: white;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-login {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-login:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn-register {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-register:hover {
+            background: white;
+            color: #667eea;
+            transform: scale(1.05);
+        }
+
+        .security-badge {
+            text-align: center;
+            margin-top: 50px;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="landing-container">
+        <div class="hero-section">
+            <h1>🔐 SecureAuth System</h1>
+            <div class="tagline">
+                Advanced Authentication with Two-Factor Authentication & Role-Based Access Control
+            </div>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="icon">🔒</div>
+                <h3>Secure Password Storage</h3>
+                <p>Passwords are hashed using bcrypt - never stored as plain text</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📱</div>
+                <h3>Two-Factor Authentication</h3>
+                <p>Google Authenticator integration for maximum security</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🎫</div>
+                <h3>JWT Token System</h3>
+                <p>Secure token-based authentication for protected routes</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">👥</div>
+                <h3>Role-Based Access</h3>
+                <p>Admin, Manager, and User roles with different permissions</p>
+            </div>
+        </div>
+
+        <div class="buttons-container">
+            <a href="login.html" class="btn btn-login">🔑 Login</a>
+            <a href="register.html" class="btn btn-register">📝 Create Account</a>
+        </div>
+
+        <div class="security-badge">
+            <p>✅ HIPAA Compliant | ✅ GDPR Ready | ✅ Enterprise Security Standards</p>
+        </div>
+    </div>
+</body>
+</html>
+-->

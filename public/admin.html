@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - SecureAuth</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+        }
+        .logout-btn {
+            background: #e74c3c;
+            padding: 10px 20px;
+        }
+        .token-box {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 11px;
+            word-break: break-all;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #667eea;
+            color: white;
+        }
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .nav-buttons button {
+            width: auto;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="header">
+            <h1>👑 Admin Panel</h1>
+            <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+        </div>
+
+        <div class="nav-buttons">
+            <button onclick="window.location.href='admin.html'">👑 Admin</button>
+            <button onclick="window.location.href='manager.html'">📊 Manager</button>
+            <button onclick="window.location.href='user.html'">👤 User</button>
+        </div>
+
+        <div class="token-box">
+            <strong>🔑 JWT Token:</strong><br>
+            <span id="jwtTokenDisplay"></span>
+        </div>
+
+        <div id="adminContent">
+            <div style="text-align:center;">Loading admin panel...</div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        // Check authentication
+        window.onload = function() {
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user'));
+            
+            if (!token || !user) {
+                window.location.href = '/auth-system/public/index.html';
+                return;
+            }
+            
+            if (user.role !== 'admin') {
+                alert('Access denied. Admin only.');
+                window.location.href = '/auth-system/public/index.html';
+                return;
+            }
+            
+            document.getElementById('jwtTokenDisplay').innerText = token;
+            loadAdminPage();
+        };
+        
+        async function loadAdminPage() {
+            const contentDiv = document.getElementById('adminContent');
+            contentDiv.innerHTML = '<div style="text-align:center;">Loading...</div>';
+            
+            const token = localStorage.getItem('token');
+            
+            try {
+                const response = await fetch('/auth-system/api/admin.php', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await response.json();
+                
+                if (data.success && data.users) {
+                    let html = '<h2>All Users</h2><table>';
+                    html += '<tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Created At</th></tr>';
+                    data.users.forEach(user => {
+                        html += `<tr>
+                            <td>${user.id}</td>
+                            <td>${user.name}</td>
+                            <td>${user.email}</td>
+                            <td>${user.role}</td>
+                            <td>${user.created_at}</td>
+                        </tr>`;
+                    });
+                    html += '</table>';
+                    contentDiv.innerHTML = html;
+                } else {
+                    contentDiv.innerHTML = `<div style="color:red;">Error: ${data.error || 'Unknown error'}</div>`;
+                }
+            } catch (error) {
+                contentDiv.innerHTML = `<div style="color:red;">Error: ${error.message}</div>`;
+            }
+        }
+        
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '/auth-system/public/index.html';
+        }
+        /*
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '/auth-system/public/index.html';
+        }
+        */
+    </script>
+</body>
+</html>
